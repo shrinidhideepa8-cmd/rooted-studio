@@ -1,0 +1,27 @@
+# Render Blueprint: creates the Rooted web service from this repo.
+# You type in DATABASE_URL (a free Neon Postgres connection string) and the
+# owner and staff logins. Nothing secret is stored in this file.
+services:
+  - type: web
+    name: rooted
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: STAFF_EMAIL
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
