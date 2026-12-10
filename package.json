@@ -1,0 +1,17 @@
+{
+  "name": "rooted-studio",
+  "version": "1.0.0",
+  "description": "Rooted: mindful craft studio website with accounts, bookings and repeat-visit rewards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
